@@ -1,0 +1,1 @@
+Les noms des fichiers et des répertoires sont en anglais.
