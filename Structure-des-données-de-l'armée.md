@@ -1,1 +1,1 @@
-<iframe src="https://cacoo.com/diagrams/OvhffDaJ6oQidXfY/view" width="402" height="330" frameborder="0" scrolling="no"></iframe>
+[https://cacoo.com/diagrams/OvhffDaJ6oQidXfY/view](https://cacoo.com/diagrams/OvhffDaJ6oQidXfY/view)
