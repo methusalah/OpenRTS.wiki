@@ -1,1 +1,1 @@
-![schema](https://cacoo.com/diagrams/OvhffDaJ6oQidXfY-70773.png)
+![schema](https://cacoo.com/diagrams/OvhffDaJ6oQidXfY)
