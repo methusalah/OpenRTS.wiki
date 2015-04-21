@@ -1,5 +1,3 @@
-# Map Structure
-
 Map is a package of the battlefield and a single object instanciated inside it.
 The Map contains everything that is present on the battlefield before the army is instanciated : 
 - a tile-based grid, defining relief and cliffs
