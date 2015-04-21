@@ -1,4 +1,3 @@
-# Unit motion
 Beware, you enters into a dark place full of strange creatures...
 
 The unit motion is achieved by two mechanisms that (are trying to) work together : 
