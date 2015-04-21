@@ -11,6 +11,7 @@ The grid is subdivided into parcels for performance purpose.
 
 Every tile has a height that determines the elevation of the ground, and a level to create cliffs. The cliffs are automaticaly created where two tiles have different levels.
 There are many cliff type : orthogonal, salient, corner, and compositions of these three base elements. The element to use is choosen by the static class CliffOrganizer, depending on the cliff neighboring.
+
 To be drawn in the view, a cliff uses a Face. Face contains the visual representation of the cliff, and the upper and lower ground's shapes.
 There are two types of representations : 
 - natural face is a procedurally computed mesh created inside code. For now there is only one natural face named Dug1
