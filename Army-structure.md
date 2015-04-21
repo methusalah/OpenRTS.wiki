@@ -1,4 +1,3 @@
-# Army Structure
 The army is one of the main package of the model. Army is a package of the battlefield that defines : 
  - the army manager, unique object which basicaly update army components accordingly to their actual state,
  - the components.
