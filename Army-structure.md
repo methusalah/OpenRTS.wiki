@@ -3,7 +3,7 @@ The army is one of the main package of the model. Army is a package of the battl
  - the army manager, unique object which basicaly update army components accordingly to their actual state,
  - the components.
 
-Components are units, projectiles, buildings... inherited from abstract components FieldComp (for static comps) and hikers (for moving comps)
+Components are units, projectiles, buildings... inherited from abstract components FieldComp (for static comps) and Hiker (for moving comps)
 
 They use effects to interact with each other, players and terrain.
 
