@@ -10,3 +10,4 @@ They use effects to interact with each other, players and terrain.
 They use actors to have a visual representation on the view.
 
 <img src="https://docs.google.com/drawings/d/10V6rg519NEIGFwVEBf-Jur_q0_TtO5umoI1LoSMwD_Q/pub?w=1215&amp;h=874">
+[Link to the scheme](https://docs.google.com/drawings/d/10V6rg519NEIGFwVEBf-Jur_q0_TtO5umoI1LoSMwD_Q/pub?w=1215&h=874)
