@@ -1,4 +1,3 @@
-# Definition structure and serialization
 Most definitions are saved in XML files in a common structure : 
 `<catalog>
 
