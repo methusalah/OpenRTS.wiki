@@ -1,6 +1,8 @@
 # Eclipse
-First, install gradle plugin: 
+First, install gradle plugin :
+ 
 _Help->Eclipse marketplace_ search "gradle" and install Gradle integration for Eclipe
+
 Or https://marketplace.eclipse.org/content/gradle-integration-eclipse-44
 
 Then : 
@@ -11,8 +13,10 @@ Then :
 - select core project and you're done.
 
 # NetBeans / jMonkey SDK
-First, install gradle plugin
+First, install gradle plugin : 
+
 _Tools->Plugins->Available plugins_ search "gradle"
+
 Or http://plugins.netbeans.org/plugin/44510/gradle-support
 
 Then,
