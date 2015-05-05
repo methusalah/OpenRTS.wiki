@@ -8,7 +8,7 @@ It is stored in _assets/data_ directory. Whatever the files' names, the director
 That means you can store all units in a file and all weapons in another, or mix a unit with its weapons, turrets, projectiles... in a single file. All in any directory tree.
 
 Each file must have a <catalog> markup, containing all definitions like this : 
-<catalog>
+<'catalog'>
     <[definition type] id="[definition id]">
         <[field1] value="..."/>
 
