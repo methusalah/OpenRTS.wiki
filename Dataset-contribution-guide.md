@@ -13,41 +13,26 @@ Each file must have a <catalog> markup, containing all definitions like this :
         <[definition type] id="[definition id]">
             <[field1] value="..."/>
             <[field2].../>
-
             ...
-
         </[definition type]>
-
     </catalog>
 
 For on type there must be only one ID. For example, you may have a unit with ID="tank", and an actor with ID="tank", but if you have two units with ID="tank", then the engine will keep only the last read.
 
 # Unit
-'<Unit id="tank">
-
-    <UIName value="simple combat armored vehicle"/>
-
-    <Race value="human"/>
-
-    <Radius value="0.8"/>
-
-    <Speed value="4"/>
-
-    <Mass value="1"/>
-
-    <MaxHealth value="120"/>
-
-    <MoverLink value="GroundProne"/>
-
-    <WeaponList WeaponLink="TankCanon" TurretLink="TankTurret"/>
-
-    <WeaponList WeaponLink="TankMachinegun" TurretLink="TankMachinegun"/>
-
-    <WeaponList WeaponLink="TankFrontLaser"/>
-
-    <ActorLink value="Tank"/>
-
-</Unit>'
+    <Unit id="tank">
+        <UIName value="simple combat armored vehicle"/>
+        <Race value="human"/>
+        <Radius value="0.8"/>
+        <Speed value="4"/>
+        <Mass value="1"/>
+        <MaxHealth value="120"/>
+        <MoverLink value="GroundProne"/>
+        <WeaponList WeaponLink="TankCanon" TurretLink="TankTurret"/>
+        <WeaponList WeaponLink="TankMachinegun" TurretLink="TankMachinegun"/>
+        <WeaponList WeaponLink="TankFrontLaser"/>
+        <ActorLink value="Tank"/>
+    </Unit>
 
 Unit is defined with a mover, one or many weapons with or without turrets, an actor and few values.
 Radius is in meter, speed in meter by second, mass allows to add inertia in movement.
