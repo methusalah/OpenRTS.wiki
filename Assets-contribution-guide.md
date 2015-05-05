@@ -27,7 +27,7 @@ You can also use model's skeleton to give the engine the localisation of model's
 Morphing is not supported.
 
 ## Format 
-`This section lack details and your contribution would be appreciated.`
+`This section lacks details and your contribution would be appreciated.`
 
 The only known format is the Ogre standard _.mesh.xml_. Whatever modeling tool you are using (Maya, 3DS-MAX, Blender...) you will need to translate your meshes and skeletons to XML.
 
