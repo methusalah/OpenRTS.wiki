@@ -11,15 +11,15 @@ Each file must have a <catalog> markup, containing all definitions like this :
 
     <catalog>
 
-    <[definition type] id="[definition id]">
+        <[definition type] id="[definition id]">
 
-        <[field1] value="..."/>
+            <[field1] value="..."/>
 
-        <[field2].../>
+            <[field2].../>
 
-        ...
+            ...
 
-    </[definition type]>
+        </[definition type]>
 
     </catalog>
 
