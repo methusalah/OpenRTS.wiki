@@ -1,4 +1,4 @@
-This page give details about assets and data, best practices, and explain how the engine manage them.
+This page gives details about assets and data, best practices, and explain how the engine manage them.
 
 # Models
 3D models are used to draw units, projetiles, trinkets and cliffs.
@@ -23,6 +23,8 @@ There are three cliff elements, with three base orientations :
 You can play an animation with an AnimationActor, specifying the animation's name and cylce to play.
 
 You can also use model's skeleton to give the engine the localisation of model's parts. For example, to spawn flames inside the mouth of a fire-eater, or the trail of a plane, you create a bone at the source and another for the direction.
+
+Morphing is not supported.
 
 ## format : 
 `This section lack details and your contribution would be appreciated.`
