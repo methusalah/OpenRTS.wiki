@@ -20,7 +20,7 @@ There are three cliff elements, with three base orientations :
  - the corner elements face north/east two.
 
 ## Bones and animations
-You can play an animation with an AnimationActor, specifying the animation name and cylce to play.
+You can play an animation with an AnimationActor, specifying the animation's name and cylce to play.
 
 You can also use model's skeleton to give the engine the localisation of model's parts. For example, to spawn flames inside the mouth of a fire-eater, or the trail of a plane, you create a bone at the source and another for the direction.
 
