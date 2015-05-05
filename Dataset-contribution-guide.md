@@ -9,7 +9,9 @@ That means you can store all units in a file and all weapons in another, or mix 
 
 Each file must have a <catalog> markup, containing all definitions like this : 
 '<'catalog'>
+
     <[definition type] id="[definition id]">
+
         <[field1] value="..."/>
 
         <[field2].../>
