@@ -38,25 +38,16 @@ Unit is defined with a mover, one or many weapons with or without turrets, an ac
 Radius is in meter, speed in meter by second, mass allows to add inertia in movement.
 
 # Weapon
-'<Weapon id="TankCanon">
-
-    <UIName value="ubber powerful canon"/>
-
-    <EffectLink value="StdDamage"/>
-
-    <Range value="5"/>
-
-    <ScanRange value="7"/>
-
-    <Period value="1.2"/>
-
-    <ActorLink value="TankCanonMainActor"/>
-
-    <SourceBone value="BMuzzle01"/>
-
-    <DirectionBone value="BMuzzleVec01"/>
-
-</Weapon>'
+    <Weapon id="TankCanon">
+        <UIName value="ubber powerful canon"/>
+        <EffectLink value="StdDamage"/>
+        <Range value="5"/>
+        <ScanRange value="7"/>
+        <Period value="1.2"/>
+        <ActorLink value="TankCanonMainActor"/>
+        <SourceBone value="BMuzzle01"/>
+        <DirectionBone value="BMuzzleVec01"/>
+    </Weapon>
 
 Weapon is defined with an effect to trigger, an actor to play and some values.
 
@@ -65,17 +56,12 @@ Range is the distance in meter under which it is possible to fire. ScanRange is 
 Source and direction bone are used for projectile launcher. The projectile will be spawned according to that bones.
 
 # Turret
-'<Turret id="Turret">
-
-    <Speed value="200"/>
-
-    <IdleSpeed value="20"/>
-
-    <OnIdle value="ResetOnMove"/>
-
-    <BoneName value="BTurret01"/>
-
-</Turret>'
+    <Turret id="Turret">
+        <Speed value="200"/>
+        <IdleSpeed value="20"/>
+        <OnIdle value="ResetOnMove"/>
+        <BoneName value="BTurret01"/>
+    </Turret>
 
 Turret doesn't link to anything and is defined by some values.
 
@@ -88,19 +74,13 @@ OnIdle is the behavior of the turret when weapon doesn't ask anything.
  - "Hold" : turret never get back to the defaut position.
 
 # Projectile
-'<Projectile id="Projectile">
-
-    <Speed value="4"/>
-
-    <Mass value="1"/>
-
-    <Precision value="Center"/>
-
-    <MoverLink value="Projectile"/>
-
-    <ActorLink value="StdMissile"/>
-
-</Projectile>'
+    <Projectile id="Projectile">
+        <Speed value="4"/>
+        <Mass value="1"/>
+        <Precision value="Center"/>
+        <MoverLink value="Projectile"/>
+        <ActorLink value="StdMissile"/>
+    </Projectile>
 
 Very similar to a Unit, Projectile is defined by a mover, an actor, and few values.
 
