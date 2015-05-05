@@ -3,7 +3,7 @@ This page describes the data structure used by OpenRTS.
  - Stored in XML catalogs,
  - Editable at runtime.
 
-It is stored in _assets/data_ directory. Whatever the files' names, the directories, and the place you store a XML definition, the engine will read every thing at every change, and build a library with all defintion.
+It is stored in _assets/data_ directory. Whatever the files' names, the directories, and the place you store a XML definition, the engine will read everything at every change, and rebuild the library with all defintions.
 
 That means you can store all units in a file and all weapons in another, or mix a unit with its weapons, turrets, projectiles... in a single file. All in any directory tree.
 
@@ -18,6 +18,8 @@ Each file must have a <catalog> markup, containing all definitions like this :
     </catalog>
 
 For on type there must be only one ID. For example, you may have a unit with ID="tank", and an actor with ID="tank", but if you have two units with ID="tank", then the engine will keep only the last read.
+
+Note that XML interpreter is case sensitive.
 
 # Unit
     <Unit id="tank">
