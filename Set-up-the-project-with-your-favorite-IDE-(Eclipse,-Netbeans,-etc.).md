@@ -6,11 +6,19 @@ _Help / Eclipse marketplace /_ search "gradle" and install Gradle integration fo
 Or https://marketplace.eclipse.org/content/gradle-integration-eclipse-44
 
 Then : 
-- clone the repository as usual,
-- import a Gradle project (File->Import...->Gradle->Gradle Project),
+- clone the repository as usual (see below if you're not accustomed),
+- import a Gradle project _File  /Import... / Gradle / Gradle Project /_,
 - browse to the cloned repository root directory,
 - clic Build Model,
 - select core project and you're done.
+
+##How to clone a repository with Eclipse?
+You have two ways to clone a repository : 
+
+_File / Import... / Git / Projects from git /_ then select clone URI
+
+Or you may prefer to open the dedicated view once and for all, which will help you for committing and fetching : _Window / Show View / Others... / Git / Git Repositories_, now you have all needed option, including the clone button.
+
 
 # NetBeans / jMonkey SDK
 First, install gradle plugin : 
@@ -20,7 +28,7 @@ _Tools / Plugins / Available plugins /_ search "gradle"
 Or http://plugins.netbeans.org/plugin/44510/gradle-support
 
 Then,
- - clone de repository as usual (team->git->clone),
+ - clone de repository as usual _Team / Git / Clone / _,
  - ask to open existing project after cloning,
  - it should ask you which project to open. Expand OpenRTS and select "core",
  - wait for cloning and you're done.
