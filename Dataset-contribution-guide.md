@@ -37,7 +37,8 @@ Note that XML interpreter is case sensitive.
     </Unit>
 
 Unit is defined with a mover, one or many weapons with or without turrets, an actor and few values.
-Radius is in meter, speed in meter by second, mass allows to add inertia in movement.
+
+Radius is in meters, speed in meters by second, mass allows to add inertia and slow acceleration.
 
 # Weapon
     <Weapon id="TankCanon">
