@@ -1,7 +1,7 @@
 # Eclipse
 First, install gradle plugin :
  
-_Help / Eclipse marketplace / _ search "gradle" and install Gradle integration for Eclipe
+_Help / Eclipse marketplace /_ search "gradle" and install Gradle integration for Eclipe
 
 Or https://marketplace.eclipse.org/content/gradle-integration-eclipse-44
 
