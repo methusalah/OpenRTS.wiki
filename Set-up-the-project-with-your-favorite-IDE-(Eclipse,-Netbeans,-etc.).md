@@ -21,7 +21,7 @@ Or you may prefer to open the dedicated view once and for all, which will help y
 
 ***
 
-#NetBeans / jMonkey SDK
+#NetBeans
 First, install gradle plugin : 
 
 _Tools / Plugins / Available plugins /_ search "gradle"
@@ -33,5 +33,17 @@ Then,
  - ask to open existing project after cloning,
  - it should ask you which project to open. Expand OpenRTS and select "core",
  - wait for cloning and you're done.
+
+#jMonkey SDK (based on Netbeans)
+
+First, install gradle plugin : 
+
+_Tools / Plugins / Available plugins /_ search "gradle"
+
+Then,
+ - clone the repository as usual _Team / Git / Clone / _, (cut&paste the main github repository URL, no user and password required) 
+ - Press "Next" and make sure the remote branch "Master*" is selected
+ - Press "Next" and select a destination directory.
+ - Press "Finish" and wait for the cloning and then you're hopefully done.
 
 > Note to jMonkey SDK users on Linux : On a fresh install, you may have to set all the bins in /home/myName/jmonkeyplatform/jdk/jre/bin to excecutable.
