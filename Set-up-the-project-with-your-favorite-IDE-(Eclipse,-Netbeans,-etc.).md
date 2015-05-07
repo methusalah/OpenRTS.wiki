@@ -12,6 +12,8 @@ Then :
 - clic Build Model,
 - select core project and you're done.
 
+***
+
 ##How to clone a repository with Eclipse?
 You have two ways to clone a repository : 
 
