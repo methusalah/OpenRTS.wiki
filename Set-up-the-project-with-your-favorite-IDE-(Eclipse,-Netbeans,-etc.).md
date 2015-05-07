@@ -1,4 +1,4 @@
-# Eclipse
+#Eclipse
 First, install gradle plugin :
  
 _Help / Eclipse marketplace /_ search "gradle" and install Gradle integration for Eclipe
@@ -12,8 +12,6 @@ Then :
 - clic Build Model,
 - select core project and you're done.
 
-***
-
 ##How to clone a repository with Eclipse?
 You have two ways to clone a repository : 
 
@@ -21,8 +19,9 @@ _File / Import... / Git / Projects from git /_ then select clone URI
 
 Or you may prefer to open the dedicated view once and for all, which will help you for committing and fetching : _Window / Show View / Others... / Git / Git Repositories_, now you have all needed option, including the clone button.
 
+***
 
-# NetBeans / jMonkey SDK
+#NetBeans / jMonkey SDK
 First, install gradle plugin : 
 
 _Tools / Plugins / Available plugins /_ search "gradle"
