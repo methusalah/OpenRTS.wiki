@@ -32,3 +32,6 @@ Then,
  - ask to open existing project after cloning,
  - it should ask you which project to open. Expand OpenRTS and select "core",
  - wait for cloning and you're done.
+
+> Note to jMonkey SDK users on Linux
+> On a fresh install, you may have to set all the bins in /home/myName/jmonkeyplatform/jdk/jre/bin to excecutable.
