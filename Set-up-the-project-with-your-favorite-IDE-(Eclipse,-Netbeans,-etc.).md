@@ -44,6 +44,9 @@ Then,
  - clone the repository as usual _Team / Git / Clone / _, (cut&paste the main github repository URL, no user and password required) 
  - Press "Next" and make sure the remote branch "Master*" is selected
  - Press "Next" and select a destination directory.
- - Press "Finish" and wait for the cloning and then you're hopefully done.
+ - Press "Finish" and wait for the cloning.
+ - ask to open existing project after cloning,
+ - it should ask you which project to open. Expand OpenRTS and select "core",
+ - wait for cloning and you're done.
 
 > Note to jMonkey SDK users on Linux : On a fresh install, you may have to set all the bins in /home/myName/jmonkeyplatform/jdk/jre/bin to executable.
