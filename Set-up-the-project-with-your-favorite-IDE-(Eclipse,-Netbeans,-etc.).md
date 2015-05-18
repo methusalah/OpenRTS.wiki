@@ -15,7 +15,7 @@ Then :
 You can open the example game the same way, by selecting 'example' project as well.
 The main classes to run are in /src.app/ package
 
-*Note :* Sometime after major pulls, you may need to refresh the gradle dependencies manually : right clic on the project then _Gradle / Refresh All_
+**Note :** Sometime after major pulls, you may need to refresh the gradle dependencies manually : right clic on the project then _Gradle / Refresh All_
 
 ##How to clone a repository with Eclipse?
 You have two ways to clone a repository : 
