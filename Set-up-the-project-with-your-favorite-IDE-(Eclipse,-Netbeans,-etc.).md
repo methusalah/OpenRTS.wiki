@@ -7,10 +7,15 @@ Or https://marketplace.eclipse.org/content/gradle-integration-eclipse-44
 
 Then : 
 - clone the repository as usual (see below if you're not accustomed),
-- import a Gradle project _File  /Import... / Gradle / Gradle Project /_,
+- import a Gradle project _File  / Import... / Gradle / Gradle Project /_,
 - browse to the cloned repository root directory,
 - clic Build Model,
-- select core project and you're done.
+- select 'core' project and you're done.
+
+You can open the example game the same way, by selecting 'example' project as well.
+The main classes to run are in /src.app/ package
+
+**Note : ** Sometime after major pulls, you may need to refresh the gradle dependencies manually : right clic on the project then _Gradle / Refresh All_
 
 ##How to clone a repository with Eclipse?
 You have two ways to clone a repository : 
