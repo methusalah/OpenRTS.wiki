@@ -36,7 +36,7 @@ Note that XML interpreter is case sensitive.
         <ActorLink value="Tank"/>
     </Unit>
 
-Required value :
+Required values :
 * MoverLink, indicates the mover to use (see #Mover)
 * ActorLink, indicates the model actor to use (see #Actor)
 * MaxHealth, maximum amount of health the unit have
@@ -44,7 +44,7 @@ Required value :
 * Mass, to add acceleration/deceleration, and inertia in turns
 * Speed, in meters by second
 
-Optional value :
+Optional values :
 * WeaponList, as many as needed, each contains a WeaponLink (see #Weapon) and an otional TurretLink (see #Turret)
 * UIName, as shown in the graphic user interface
 * Race
@@ -102,18 +102,90 @@ Required values :
         <ActorLink value="StdMissile"/>
     </Projectile>
 
-Very similar to a Unit, Projectile is defined by a mover, an actor, and few values.
-
-Speed is in meter by second. Mass allow to add inertia and acceleration.
-
-Precision can be changed to add randomness on the arrival point : 
- - "Center" : the projectile will seek the exact center of the target.
- - "InRadius" : will seek a point inside the target bounding circle.
- - other value : will seek a point inside a circle around the target of the specified radius.
+Required values :
+* MoverLink, indicates the mover to use (see #Mover)
+* ActorLink, indicates the model actor to use (see #Actor)
+* Mass, to add acceleration/deceleration, and inertia in turns
+* Speed, in meters by second
+* Precision, allows randomness on the arrival point : 
+ - "Center" : the projectile will seek the exact center of the target
+ - "InRadius" : will seek a point inside the target bounding circle
+ - other value : will seek a point inside a circle around the target of the specified radius
 
 # Mover
+    <Mover id="GroundProne">
+        <PathfindingMode value="Walk"/>
+        <Heightmap value="Ground"/>
+        <StandingMode value="Prone"/>
+    </Mover>
+
+Required values :
+* PathFindingMode, indicates how the mover get through the map : 
+ - "Walk" : find a way through all terrain obstacles
+ - "Fly" : go strait to the destination
+ - "Fall" : can jump off cliffs, not yet implemented
+ - "Jump" : can jump on and off cliffs, not yet implemented
+ - "Stride" : cliffs are not obstacles, not yet implemented
+* Heightmap, indicates mover's altitude : 
+ - "Ground" : stay on the ground
+ - "Sky" : stay in the sky
+ - "Air" : can fly at any altitude (projectiles)
+* StandingMode, specifies if the mover up vector must follow the terrain slope : 
+ - "Stand" : stay always vertical (typically a person)
+ - "Prone" : tilt to follow the terrain (typically a vehicle)
+
 # Effect
 # Actor
+There are many types of actors.
+## ModelActor
+    <Actor id="Aircraft">
+        <Type value="Model"/>
+        <ModelPath value="dir/aircraft.mesh.xml"/>
+        <Scale value="1"/>
+    </Actor>
+Required values :
+* Type, set to "Model" to indicate it is a ModelActor
+* ModelPath, where to find the model's file
+
+Optional values :
+* Scale, 0.5 is half the size, 2 is double size. Default is 1
+* ScaleX/ScaleY/ScaleZ, to set different scales on each axis
+
+## AnimationActor
+    <Actor id="Run">
+        <Type value="Animation"/>
+        <AnimName value="run"/>
+        <Speed value="2"/>
+        <Cycle value="Cycle"/>
+    </Actor>
+Required values :
+* Type, set to "Animation" to indicate it is an AnimationActor
+* AnimName, the name of the animation to launch
+* Speed, to accelerate or slow the animation
+* Cycle, indicates what to do at the end of the animation : 
+ - "Once" : do nothing
+ - "Loop" : play it again
+ - "Cycle" : play it backward
+
+## ParticleActor
+    <Actor id="Machinegun">
+        <Type value="Particle"/>
+        <SpritePath value="particles/flame.png"/>
+        <NbCol value="2"/>
+        <NbRow value="2"/>
+        <Velocity value="5"/>
+        <Fanning value="0.1"/>
+        <Duration value="100"/>
+        <MaxCount value="30"/>
+        <PerSecond value="100"/>
+        <StartSize value="0.2"/>
+        <EndSize value="0.1"/>
+        <StartColor R="255" G="255" B="0" A="180"/>
+        <EndColor R="255" G="0" B="0" A="255"/>
+        <MinLife value="0.2"/>
+        <MaxLife value="0.6"/>
+    </Actor>
+
 # MapStyle
 # CliffShape
 # NaturalFace
