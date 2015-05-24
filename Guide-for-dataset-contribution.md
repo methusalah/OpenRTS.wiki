@@ -29,16 +29,24 @@ Note that XML interpreter is case sensitive.
         <Speed value="4"/>
         <Mass value="1"/>
         <MaxHealth value="120"/>
-        <MoverLink value="GroundProne"/>
-        <WeaponList WeaponLink="TankCanon" TurretLink="TankTurret"/>
-        <WeaponList WeaponLink="TankMachinegun" TurretLink="TankMachinegun"/>
-        <WeaponList WeaponLink="TankFrontLaser"/>
+        <MoverLink value="myMover"/>
+        <WeaponList WeaponLink="Canon" TurretLink="TankTurret"/>
+        <WeaponList WeaponLink="Machinegun" TurretLink="MountedMachingun"/>
+        <WeaponList WeaponLink="FrontLaser"/>
         <ActorLink value="Tank"/>
     </Unit>
 
-Unit is defined with a mover, one or many weapons with or without turrets, an actor and few values.
-
-Radius is in meters, speed in meters by second, mass allows to add inertia and slow acceleration.
+Required value :
+* MoverLink, indicates the mover to use (see #Mover)
+* ActorLink, indicates the model actor to use (see #Actor)
+* MaxHealth, maximum amount of health the unit have
+* Radius, collision size of the unit
+* Mass, to add acceleration/deceleration, and inertia in turns
+* Speed, in meters by second
+Optional value :
+* WeaponList, as many as needed, each contains a WeaponLink (see #Weapon) and an otional TurretLink (see #Turret)
+* UIName, as shown in the graphic user interface
+* Race
 
 # Weapon
     <Weapon id="TankCanon">
