@@ -61,11 +61,19 @@ Optional value :
         <DirectionBone value="BMuzzleVec01"/>
     </Weapon>
 
-Weapon is defined with an effect to trigger, an actor to play and some values.
+Required values :
+* EffectLink, the effect to launch at firing (see #Effect)
+* ActorLink, an Actor to launch at firing, like an animation of a particle (see #Actor)
+* Range, how far the weapon can shoot
+* ScanRange, how far the unit start moving to get in range
+* Period, delay between two attack
 
-Range is the distance in meter under which it is possible to fire. ScanRange is the distance at which the weapon asks the unit to move to get closer to the target. Period is the minimum time between two shots.
+Optional values :
+* SourceBone, the projectile source
+* DirectionBone, the projectile initial direction
+* UIName, as shown in the graphic user interface
 
-Source and direction bone are used for projectile launcher. The projectile will be spawned according to that bones.
+Note : if a projectile is launched and there is no source or direction bone, the projectile will be fired from the center of the unit and in its direction.
 
 # Turret
     <Turret id="Turret">
@@ -75,15 +83,15 @@ Source and direction bone are used for projectile launcher. The projectile will 
         <BoneName value="BTurret01"/>
     </Turret>
 
-Turret doesn't link to anything and is defined by some values.
-
-Speed is the rotation speed when the weapon ask for a rotation, in degrees by second. Idle speed is the rotation speed when spinning, or resetting to the default position.
-
-OnIdle is the behavior of the turret when weapon doesn't ask anything.
- - "Reset" : turret returns to the default position if weapon doesn't ask anything.
- - "ResetOnMove" : reset only if unit moves and weapon doesn't ask anything.
- - "Spin" : turret spins. Set a negative IdleSpeed to spin counter clockwise.
- - "Hold" : turret never get back to the defaut position.
+Required values :
+* Speed, rotation speed when the weapon ask for an orientation, in radians per second
+* IdleSpeed, rotation speed on reseting or spinning
+* OnIdle is the behavior of the turret when weapon doesn't ask anything : 
+ - "Reset" : turret returns to the default position
+ - "ResetOnMove" : reset only if unit moves
+ - "Spin" : turret spins. Set a negative IdleSpeed to spin counter clockwise
+ - "Hold" : turret never get back to the defaut position
+* BoneName is the bone to rotate on the Unit's Actor's model
 
 # Projectile
     <Projectile id="Projectile">
