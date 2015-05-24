@@ -43,6 +43,7 @@ Required value :
 * Radius, collision size of the unit
 * Mass, to add acceleration/deceleration, and inertia in turns
 * Speed, in meters by second
+
 Optional value :
 * WeaponList, as many as needed, each contains a WeaponLink (see #Weapon) and an otional TurretLink (see #Turret)
 * UIName, as shown in the graphic user interface
