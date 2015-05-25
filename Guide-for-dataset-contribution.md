@@ -19,6 +19,8 @@ Each file must have a <catalog> markup, containing all definitions like this :
 
 For on type there must be only one ID. For example, you may have a unit with ID="tank", and an actor with ID="tank", but if you have two units with ID="tank", then the engine will keep only the last read.
 
+In the nomenclature, ***Link is a parameter containing the ID of another definition, and ***List is a parameter that may be used many times (see examples below).
+
 Note that XML interpreter is case sensitive.
 
 # Unit
@@ -35,6 +37,8 @@ Note that XML interpreter is case sensitive.
         <WeaponList WeaponLink="FrontLaser"/>
         <ActorLink value="Tank"/>
     </Unit>
+
+A Unit is the base component of an army, controlable by a player or an AI.
 
 Required values :
 * MoverLink, indicates the mover to use (see #Mover)
@@ -61,6 +65,8 @@ Optional values :
         <DirectionBone value="BMuzzleVec01"/>
     </Weapon>
 
+A weapon is a mechanism holded by a unit, that launch an effect automatically. A weapon may shot at enemies, throw projectiles, heal allies...
+
 Required values :
 * EffectLink, the effect to launch at firing (see #Effect)
 * ActorLink, an Actor to launch at firing, like an animation of a particle (see #Actor)
@@ -83,6 +89,8 @@ Note : if a projectile is launched and there is no source or direction bone, the
         <BoneName value="BTurret01"/>
     </Turret>
 
+Turret is a mobile part of a unit (rotating around Z). It is used by a weapon to aim without rotating the unit itself. Turrets are useful to allow shooting while moving, or to make a slow unit capable of aiming at fast enemies.
+
 Required values :
 * Speed, rotation speed when the weapon ask for an orientation, in radians per second
 * IdleSpeed, rotation speed on reseting or spinning
@@ -102,6 +110,8 @@ Required values :
         <ActorLink value="StdMissile"/>
     </Projectile>
 
+Projectiles are flying (or falling) objects that are launched at a target like a point on the ground, or a Unit to seek. They launch an effect at arrival.
+
 Required values :
 * MoverLink, indicates the mover to use (see #Mover)
 * ActorLink, indicates the model actor to use (see #Actor)
@@ -118,6 +128,8 @@ Required values :
         <Heightmap value="Ground"/>
         <StandingMode value="Prone"/>
     </Mover>
+
+Movers are used to move things like units or projectile on the battlefield.
 
 Required values :
 * PathFindingMode, indicates how the mover get through the map : 
@@ -136,7 +148,9 @@ Required values :
 
 # Effect
 # Actor
-There are many types of actors.
+Actors are used to represent anything on the battlefield. It may be a model to draw, a sound to play, a particle effect to emmit, an animation to trigger... Everything that need to be drawn or played need an actor.
+
+There are many types of actors : 
 ## ModelActor
     <Actor id="Aircraft">
         <Type value="Model"/>
