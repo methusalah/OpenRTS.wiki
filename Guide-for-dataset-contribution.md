@@ -17,13 +17,16 @@ Each file must have a <catalog> markup, containing all definitions like this :
         </[definition type]>
     </catalog>
 
-For on type there must be only one ID. For example, you may have a unit with ID="tank", and an actor with ID="tank", but if you have two units with ID="tank", then the engine will keep only the last read.
+For each definition type there must be only one ID. For example, you may have a unit with ID="tank", and an actor with ID="tank", but if you have two units with ID="tank", then the engine will only keep the last read.
 
-In the nomenclature, ***Link is a parameter containing the ID of another definition, and ***List is a parameter that may be used many times (see examples below).
+In the nomenclature : 
+- Link is a parameter containing the ID of another definition.
+- List is a parameter that may be used many times (see examples below).
 
 Note that XML interpreter is case sensitive.
 
 # Unit
+Exemple : 
     <Unit id="tank">
         <UIName value="simple combat armored vehicle"/>
         <Race value="human"/>
@@ -38,19 +41,19 @@ Note that XML interpreter is case sensitive.
         <ActorLink value="Tank"/>
     </Unit>
 
-A Unit is the base component of an army, controlable by a player or an AI.
+A Unit is the base component of an army, controllable by a player or an AI.
 
 Required values :
-* MoverLink, indicates the mover to use (see #Mover)
-* ActorLink, indicates the model actor to use (see #Actor)
-* MaxHealth, maximum amount of health the unit have
-* Radius, collision size of the unit
-* Mass, to add acceleration/deceleration, and inertia in turns
-* Speed, in meters by second
+* MoverLink : indicates the mover to use (see #Mover).
+* ActorLink : indicates the model actor to use (see #Actor).
+* MaxHealth : maximum amount of health the unit have.
+* Radius : collision size of the unit.
+* Mass : to add acceleration/deceleration, and inertia in turns.
+* Speed : in meters by second.
 
 Optional values :
-* WeaponList, as many as needed, each contains a WeaponLink (see #Weapon) and an otional TurretLink (see #Turret)
-* UIName, as shown in the graphic user interface
+* WeaponList : as many as needed, each contains a WeaponLink (see #Weapon) and an optional TurretLink (see #Turret)
+* UIName : as shown in the graphic user interface
 * Race
 
 # Weapon
@@ -65,19 +68,19 @@ Optional values :
         <DirectionBone value="BMuzzleVec01"/>
     </Weapon>
 
-A weapon is a mechanism holded by a unit, that launch an effect automatically. A weapon may shot at enemies, throw projectiles, heal allies...
+A weapon is a mechanism held by an unit, that launch an effect automatically. A weapon may shot at enemies, throw projectiles, heal allies...
 
 Required values :
-* EffectLink, the effect to launch at firing (see #Effect)
-* ActorLink, an Actor to launch at firing, like an animation of a particle (see #Actor)
-* Range, how far the weapon can shoot
-* ScanRange, how far the unit start moving to get in range
-* Period, delay between two attack
+* EffectLink : the effect to launch at firing (see #Effect)
+* ActorLink : an Actor to launch at firing, like an animation of a particle (see #Actor)
+* Range : how far the weapon can shoot
+* ScanRange : how far the unit start moving to get in range
+* Period : delay between two attack
 
 Optional values :
-* SourceBone, the projectile source
-* DirectionBone, the projectile initial direction
-* UIName, as shown in the graphic user interface
+* SourceBone : the projectile source
+* DirectionBone : the projectile initial direction
+* UIName : as shown in the graphic user interface
 
 Note : if a projectile is launched and there is no source or direction bone, the projectile will be fired from the center of the unit and in its direction.
 
