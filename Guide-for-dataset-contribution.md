@@ -26,7 +26,6 @@ In the nomenclature :
 Note that XML interpreter is case sensitive.
 
 # Unit
-- Exemple : 
     <Unit id="tank">
         <UIName value="simple combat armored vehicle"/>
         <Race value="human"/>
