@@ -1,9 +1,9 @@
 This page describes the data structure used by OpenRTS. 
- - Dataset is engine-independant,
+ - Dataset is engine-independent,
  - Stored in XML catalogs,
  - Editable at runtime.
 
-It is stored in _assets/data_ directory. Whatever the files' names, the directories, and the place you store a XML definition, the engine will read everything at every change, and rebuild the library with all defintions.
+It is stored in _assets/data_ directory. Whatever the files' names, the directories, and the place you store a XML definition, the engine will read everything at every change, and rebuild the library with all definitions.
 
 That means you can store all units in a file and all weapons in another, or mix a unit with its weapons, turrets, projectiles... in a single file. All in any directory tree.
 
@@ -79,9 +79,9 @@ Required values :
 Optional values :
 * SourceBone : the projectile source
 * DirectionBone : the projectile initial direction
-* UIName : as shown in the graphic user interface
+* UIName : is shown in the graphic user interface
 
-Note : if a projectile is launched and there is no source or direction bone, the projectile will be fired from the center of the unit and in its direction.
+Note : if a projectile is launched and there is no source or direction bone, the projectile will be fired from the center and the direction of the unit.
 
 # Turret
     <Turret id="Turret">
@@ -91,17 +91,17 @@ Note : if a projectile is launched and there is no source or direction bone, the
         <BoneName value="BTurret01"/>
     </Turret>
 
-Turret is a mobile part of a unit (rotating around Z). It is used by a weapon to aim without rotating the unit itself. Turrets are useful to allow shooting while moving, or to make a slow unit capable of aiming at fast enemies.
+Turret is a mobile part of an unit (rotating around Z). It is used by a weapon to aim without rotating the unit itself. Turrets are useful to allow shooting while moving, or to make slow unit able to aim fast enemies.
 
 Required values :
-* Speed, rotation speed when the weapon ask for an orientation, in radians per second
-* IdleSpeed, rotation speed on reseting or spinning
+* Speed : rotation speed when the weapon ask for an orientation, in radians per second.
+* IdleSpeed : rotation speed on reseting or spinning.
 * OnIdle is the behavior of the turret when weapon doesn't ask anything : 
- - "Reset" : turret returns to the default position
- - "ResetOnMove" : reset only if unit moves
- - "Spin" : turret spins. Set a negative IdleSpeed to spin counter clockwise
- - "Hold" : turret never get back to the defaut position
-* BoneName is the bone to rotate on the Unit's Actor's model
+ - "Reset" : turret returns to the default position.
+ - "ResetOnMove" : reset only if unit moves.
+ - "Spin" : turret spins. Set a negative IdleSpeed to spin counter clockwise.
+ - "Hold" : turret never get back to the defaut position.
+* BoneName : The bone to rotate on the Unit's Actor's model. (?)
 
 # Projectile
     <Projectile id="Projectile">
@@ -115,10 +115,10 @@ Required values :
 Projectiles are flying (or falling) objects that are launched at a target like a point on the ground, or a Unit to seek. They launch an effect at arrival.
 
 Required values :
-* MoverLink, indicates the mover to use (see #Mover)
-* ActorLink, indicates the model actor to use (see #Actor)
-* Mass, to add acceleration/deceleration, and inertia in turns
-* Speed, in meters by second
+* MoverLink : indicates the mover to use (see #Mover)
+* ActorLink : indicates the model actor to use (see #Actor)
+* Mass : to add acceleration/deceleration, and inertia in turns
+* Speed : in meters by second
 * Precision, allows randomness on the arrival point : 
  - "Center" : the projectile will seek the exact center of the target
  - "InRadius" : will seek a point inside the target bounding circle
@@ -135,22 +135,22 @@ Movers are used to move things like units or projectile on the battlefield.
 
 Required values :
 * PathFindingMode, indicates how the mover get through the map : 
- - "Walk" : find a way through all terrain obstacles
- - "Fly" : go strait to the destination
- - "Fall" : can jump off cliffs, not yet implemented
- - "Jump" : can jump on and off cliffs, not yet implemented
- - "Stride" : cliffs are not obstacles, not yet implemented
+ - "Walk" : find a way through all terrain obstacles.
+ - "Fly" : go strait to the destination.
+ - "Fall" : can jump off cliffs. (not yet implemented)
+ - "Jump" : can jump on and off cliffs. (not yet implemented)
+ - "Stride" : cliffs are not obstacles. (not yet implemented)
 * Heightmap, indicates mover's altitude : 
- - "Ground" : stay on the ground
- - "Sky" : stay in the sky
- - "Air" : can fly at any altitude (projectiles)
+ - "Ground" : stay on the ground.
+ - "Sky" : stay in the sky.
+ - "Air" : can fly at any altitude (projectiles).
 * StandingMode, specifies if the mover up vector must follow the terrain slope : 
- - "Stand" : stay always vertical (typically a person)
- - "Prone" : tilt to follow the terrain (typically a vehicle)
+ - "Stand" : stay always vertical (typically a person).
+ - "Prone" : tilt to follow the terrain (typically a vehicle).
 
 # Effect
 # Actor
-Actors are used to represent anything on the battlefield. It may be a model to draw, a sound to play, a particle effect to emmit, an animation to trigger... Everything that need to be drawn or played need an actor.
+Actors are used to represent anything on the battlefield. It may be a model to draw, a sound to play, a particle effect to emit, an animation to trigger... Everything that need to be drawn or played need an actor.
 
 There are many types of actors : 
 ## ModelActor
@@ -160,12 +160,12 @@ There are many types of actors :
         <Scale value="1"/>
     </Actor>
 Required values :
-* Type, set to "Model" to indicate it is a ModelActor
-* ModelPath, where to find the model's file
+* Type : "Model" to indicate it is a ModelActor.
+* ModelPath : where to find the model's file.
 
 Optional values :
-* Scale, 0.5 is half the size, 2 is double size. Default is 1
-* ScaleX/ScaleY/ScaleZ, to set different scales on each axis
+* Scale : 0.5 is half the size, 2 is double size. Default is 1.
+* ScaleX/ScaleY/ScaleZ : to set different scales on each axis.
 
 ## AnimationActor
     <Actor id="Run">
@@ -175,9 +175,9 @@ Optional values :
         <Cycle value="Cycle"/>
     </Actor>
 Required values :
-* Type, set to "Animation" to indicate it is an AnimationActor
-* AnimName, the name of the animation to launch
-* Speed, to accelerate or slow the animation
+* Type : "Animation" to indicate it is an AnimationActor.
+* AnimName : the name of the animation to launch.
+* Speed : to accelerate or slow the animation.
 * Cycle, indicates what to do at the end of the animation : 
  - "Once" : do nothing
  - "Loop" : play it again
