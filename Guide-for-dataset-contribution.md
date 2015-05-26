@@ -214,7 +214,8 @@ Required values :
 * PerSecond : Particle to spawn by seconds (?)
 * MinLife : Min duration of a particle (?)
 * MaxLife : Max duration of a particle (?)
-Optional Value :
+
+Optional Values :
 * StartSize : Particle size at spawn.
 * EndSize : Particle size before destroy.
 * StartColor : Particle Color on spawn.
