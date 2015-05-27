@@ -101,7 +101,7 @@ Required values :
  - "ResetOnMove" : Reset only if unit moves.
  - "Spin" : Turret spins. Set a negative IdleSpeed to spin counter clockwise.
  - "Hold" : Turret never get back to the default position.
-* BoneName : The bone to rotate on the Unit's Actor's model.
+* BoneName : Name of the bone who will be used to rotate the turret model.
 
 # Projectile
     <Projectile id="Projectile">
