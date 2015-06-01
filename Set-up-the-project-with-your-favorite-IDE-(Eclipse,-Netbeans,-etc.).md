@@ -1,8 +1,12 @@
 OpenRTS uses [Gradle](https://gradle.org/) to be IDE independant. You can run, commit and update the project from any Java IDE supporting Gradle, or even no IDE att all, since Gralde can build the code on it's own.
 
 * [Eclipse](#eclipse)
-* [NetBeans](#netBeans)
+* [NetBeans](#netbeans)
 * [jMonkey Engine SDK](#jmonkey-sdk-based-on-netbeans)
+
+
+
+***
 
 #Eclipse
 First, install gradle plugin :
