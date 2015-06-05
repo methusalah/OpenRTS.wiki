@@ -1,7 +1,7 @@
 This page describes the data structure used by OpenRTS.
 
-* [Generality](#generality)
-* [Unit](#unit)
+> * [Generality](#generality)
+> * [Unit](#unit)
 * [Weapon](#weapon)
 * [Turret](#turret)
 * [Projectile](#projectile)
