@@ -7,6 +7,11 @@ This page describes the data structure used by OpenRTS.
 * [Projectile](#projectile)
 * [Mover](#mover)
 * [Effect](#effect)
+ - [DamageEffect](#damageeffect)
+ - [LauncherEffect](#launcherEffect)
+ - [PersistentEffect](#persistentEffect)
+ - [SpawnEffect](#spawneffect)
+ - [BuffEffect](#buffeffect)
 * [Actor](#actor)
  - [ModelActor](#modelactor)
  - [AnimationActor](#animationactor)
@@ -63,17 +68,17 @@ Note that XML interpreter is case sensitive.
 A Unit is the base component of an army, controllable by a player or an AI.
 
 Required values :
-* MoverLink : Indicates the mover to use (see #Mover).
-* ActorLink : Indicates the model actor to use (see #Actor).
+* MoverLink : Indicates the [mover](#mover) to use.
+* ActorLink : Indicates the [model actor](#modelactor) to use.
 * MaxHealth : Maximum amount of health the unit have.
 * Radius : Collision size of the unit.
 * Mass : To add acceleration/deceleration, and inertia in turns.
 * Speed : Meters by second.
 
 Optional values :
-* WeaponList : Can be added multiple time, each contains a WeaponLink (see #Weapon) and an optional TurretLink (see #Turret).
+* WeaponList : Can be added multiple time, each contains a [weapon ID](#weapon) and an optional [turret ID](#turret).
 * UIName : Show up in the graphic user interface.
-* Race : (?)
+* Race : The tech-tree containing that unit.
 
 # Weapon
     <Weapon id="TankCanon">
@@ -90,8 +95,8 @@ Optional values :
 A weapon is a mechanism held by an unit, that launch an effect automatically. A weapon may shot at enemies, throw projectiles, heal allies...
 
 Required values :
-* EffectLink : The effect to launch at firing (see #Effect).
-* ActorLink : An Actor to launch at firing, like an animation of a particle (see #Actor).
+* EffectLink : The [effect](#effect) to launch at firing.
+* ActorLink : An [Actor](#actor) to launch at firing, ie. an animation or a particle.
 * Range : How far the weapon can shoot.
 * ScanRange : How far the unit start moving to get in range.
 * Period : Delay between two attack.
@@ -135,8 +140,8 @@ Required values :
 Projectiles are flying (or falling) objects that are launched at a target like a point on the ground, or a Unit to seek. They launch an effect at arrival.
 
 Required values :
-* MoverLink : Indicates the mover to use (see #Mover).
-* ActorLink : Indicates the model actor to use (see #Actor).
+* MoverLink : Indicates the [mover](#mover) to use.
+* ActorLink : Indicates the [model actor](#modelactor) to use.
 * Mass : To add acceleration/deceleration, and inertia in turns.
 * Speed : In meters by second.
 * Precision, define where the projectile should land, allows randomness on the arrival point : 
@@ -169,6 +174,69 @@ Required values :
  - "Prone" : Tilt to follow the terrain (typically a vehicle).
 
 # Effect
+
+Effects create interactions between battlefield's components. An effect have a single behavior according to it's type (see below), and may launch one or more children effects to form a chain (or a tree).
+
+Initially, an effect is launched with : 
+ - a source, for exemple a unit, a building, or a player,
+ - a target, a unit, a building, a point on the map,
+
+and gives it to all it's children.
+
+There are many types of effects : 
+## DamageEffect
+    <Effect id="PunchDamage">
+      <Type value="Damage"/>
+      <Amount value="9"/>
+    </Effect>
+Required values :
+* Type : "Damage" to indicate it is a DamageEffect.
+* Amount : The amount of life to subtract to the target health.
+
+## LauncherEffect
+    <Effect id="StdLauncher">
+      <Type value="Launcher"/>
+      <EffectLinkList value="StdDamage"/>
+      <EffectLinkList.../>
+      <ProjectileLink value="StdProjectile"/>
+    </Effect>
+Required values :
+* Type : "Launcher" to indicate it is a LauncherEffect.
+* EffectLinkList : The effect to trigger at projectile arrival.
+* ProjectileLink : ID of the [projectile](#projectile)
+
+Note : the projectile does NOT launch its own effect. It only sends a message to the launcher effect when it arrives (or gives up).
+
+## PersistentEffect
+    <Effect id="DoubleShot">
+      <Type value="Persistent"/>
+      <PeriodCount value="2"/>
+      <DurationList value="0"/>
+      <DurationList value="0.5"/>
+      <DurationList.../>
+      <RangeList value="0"/>
+      <RangeList value="0.1"/>
+      <RangeList.../>
+      <EffectLinkList value="ShotEffect"/>
+      <EffectLinkList value="ShotEffect"/>
+      <EffectLinkList.../>
+    </Effect>
+Required values :
+* Type : "Persistent" to indicate it is a PersistentEffect.
+* PeriodCount : the total number of children effects to launch.
+* DurationList : the time to wait before next period. You can specify as many as you need.
+* RangeList : a random delay (from 0 to value) to add to the corresponding period. You can specify as many as you need.
+* EffectLinkList : the effect to launch at the corresponding period. You can specify as many as you need.
+
+Note : the period count is priority. If you specifiy more durations than the count, some won't be triggered. If you specify a larger count, durations will be cycled.
+
+Note : you may specify different numbers of durations, ranges, and effects. The tables will by cycled independently of each other. This may lead to unexpected result, but can be usefull to add variety or stochasticity.
+ 
+## SpawnEffect
+Not yet implemented. Will allow to create a new unit.
+## BuffEffect
+Not yet implemented. Will allow to change any caracteristic of the source or target.
+
 # Actor
 Actors are used to represent anything on the battlefield. It may be a model to draw, a sound to play, a particle effect to emit, an animation to trigger... Everything that need to be drawn or played need an actor.
 
