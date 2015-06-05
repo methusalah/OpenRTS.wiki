@@ -290,26 +290,37 @@ Required values :
         <MaxLife value="0.6"/>
     </Actor>
 
-If using an animated particle, the image will be read from left to right and top to bottom. (?)
-
 Required values :
 * Type : "Particle" to indicate it is a ParticleActor.
 * SpritePath : Where to found the particle sprite file.
-* Velocity  : (?)
-* Fanning : (?)
-* Duration : Effect duration (?)
-* MaxCount : (?)
-* PerSecond : Particle to spawn by seconds (?)
-* MinLife : Min duration of a particle (?)
-* MaxLife : Max duration of a particle (?)
+* MaxCount : The maximum number of particle living at the same time for this emitter.
+* PerSecond : Particles to spawn by seconds.
+* MinLife : Min duration of a particle. Life is randomly choosen between min and maxfor each particle.
+* MaxLife : Max duration. 
+* StartSize : Particles' size at spawn.
+* EndSize : Size at end of life.
+* StartColor : Particles' color at spawn. including alpha.
+* EndColor : Color at end of life.
 
 Optional Values :
-* StartSize : Particle size at spawn.
-* EndSize : Particle size before destroy.
-* StartColor : Particle Color on spawn.
-* EndColor : Particle Color before destroy.
-* NbCol value : Column inside the image if animated.
-* NbRow value : Row inside the image if animated.
+* RotationSpeed : Particles may spin around. Set a negative value to rotate in the other direction. "0" by default.
+* EmissionBone : The name of the bone on the parent model, where the emitter emits. Default : the center of the parent model .
+* DirectionBone : The name of the bone that indicate the direction. Default : a vector in front of the parent model.
+* NbCol : For multiple sprites, the number of columns inside the image.
+* NbRow : For multiple sprites, the number of rows inside the image.
+* RandomSprite : The particle picks a sprite randomly inside the image and keep it.
+* Velocity  : The initial speed of the particle in meter by second. "0" by default.
+* Fanning : An angle in degrees to vary the velocity direction. 20 will make a cone, 180 half a sphere, 360 all around.
+* Duration : The life time of the particle emitter in millisecond. "0" means it emits only one particle. By default, the particle emitter will live until the actor stops playing.
+* Gravity : If true, the particles fall. False by default. There is currently no way to set the particle's mass.
+* Facing :
+ - Default : The particles' sprite face the camera.
+ - "Velocity" : The particles face the velocity vector direction.
+ - "Horizontal" : The particles face the sky.
+* Add : Set to false to allow particles' transparency.
+* StartVariation : Distance to specify a sphere around the emitter. The particle will be spawned at any point inside that sphere.
+
+Note : If using an animated sprite, the image will be read from left to right and top to bottom.
 
 # MapStyle
 # CliffShape
