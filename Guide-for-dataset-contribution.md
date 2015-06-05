@@ -1,4 +1,24 @@
-This page describes the data structure used by OpenRTS. 
+This page describes the data structure used by OpenRTS.
+
+* [Generality](#generality)
+* [Unit](#unit)
+* [Weapon](#weapon)
+* [Turret](#turret)
+* [Projectile](#projectile)
+* [Mover](#mover)
+* [Effect](#effect)
+* [Actor](#actor)
+ - [ModelActor](#modelactor)
+ - [AnimationActor](#animationactor)
+ - [ParticleActor](#particleactor)
+ - [SoundActor](#soundactor)
+* [MapStyle](#mapstyle)
+* [CliffShape](#cliffshape)
+* [NaturalFace](#naturalface)
+* [ManmadeFace](#manmadeface)
+* [Trinket](#trinket)
+
+# Generality
  - Dataset is engine-independent.
  - Stored in XML catalogs.
  - Editable at runtime.
