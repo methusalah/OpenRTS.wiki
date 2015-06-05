@@ -3,6 +3,7 @@ The Map contains everything that is present on the battlefield before the army i
 - a tile-based grid, defining relief and cliffs
 - an atlas of the textures to apply to the ground
 - a list of Trinkets that populate the terrain
+
 The grid is subdivided into parcels for performance purpose.
 
 ## Cliff system
