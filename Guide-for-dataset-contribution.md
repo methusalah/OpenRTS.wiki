@@ -1,3 +1,5 @@
+Attention: This page is now marked as depreceated. In future we will get a editor to handle all the things for you ;-)
+
 This page describes the data structure used by OpenRTS.
 
 * [Generality](#generality)
