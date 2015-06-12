@@ -98,12 +98,12 @@ A weapon is a mechanism held by an unit, that launch an effect automatically. A 
 
 Required values :
 * EffectLink : The [effect](#effect) to launch at firing.
-* ActorLink : An [Actor](#actor) to launch at firing, ie. an animation or a particle.
 * Range : How far the weapon can shoot.
 * ScanRange : How far the unit start moving to get in range.
 * Period : Delay between two attack.
 
 Optional values :
+* ActorLink : An [Actor](#actor) to launch at firing, ie. an animation or a particle.
 * SourceBone : The projectile source.
 * DirectionBone : The projectile initial direction.
 * UIName : Is shown in the graphic user interface.
