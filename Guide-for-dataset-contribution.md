@@ -347,7 +347,7 @@ Note : OpenRTS supports only OGG and WAV formats.
 # MapStyle
     <MapStyle id="RockyDesert">
         <Width value="240"/>
-  	<Height value="133"/>
+        <Height value="133"/>
         <CliffShapeLink value="StdManmade"/>
         <CliffShapeLink.../>
         <GroundTexture diffuse="textures/grass_diffuse.png" normal="textures/grass_normal.png" scale="8"/>
