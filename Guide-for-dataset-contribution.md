@@ -366,7 +366,7 @@ Required values :
 You may add up to 8 ground textures and 4 normal maps.
 
 Optional values :
-* width :
+* Width :
 * Height : Default is 64.
 * CoverTexture : a texture used to paint above the ground. Typically transparent, the cover textures are used to add details on the ground, whatever the ground texture is (dead leafs, tree roots, pavements...) Each CoverTexture contains : 
  - a link to a diffuse map,
@@ -387,11 +387,11 @@ You may set up to 12 files for a single material. So the 8 diffuse will not be a
         <TrinketList.../>
         <RampTrinketList link="DroppingPlant" prob="0.5"/>
         <RampTrinketList.../>
-  </CliffShape>
+    </CliffShape>
 Required values :
 * NaturalFaceLink :
 OR
-* ManmadeFaceLink : the link to the face to use to construct the cliff. See (#naturalface) and (#manmadeface)
+* ManmadeFaceLink : the link to the face to use to construct the cliff. See [NaturalFace](#naturalface) and [ManmadeFace](#manmadeface)
 
 Optional values :
 * TrinketList : a link to a trinket that wil be used to decorate the cliff and it's propabaility to happen. You may specify as many as needed.
@@ -432,7 +432,7 @@ Note : you should spcecify a color OR a texture. Not both. Color will be priorit
             <SalientList.../>
             <CornerList path="models/env/interior01/wallAngle2A.mesh.xml" weight="1"/>
             <CornerList.../>
-      </ManmadeFace>
+        </ManmadeFace>
 
 Required values :
 * OrthogonalList : A link to a model to use as orthogonal element.
