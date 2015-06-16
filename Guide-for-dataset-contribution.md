@@ -324,8 +324,161 @@ Optional Values :
 
 Note : If using an animated sprite, the image will be read from left to right and top to bottom.
 
+## SoundActor
+    <Actor id="TankExplosion">
+        <Type value="Sound"/>
+        <SoundPath value="monoexplosion1.wav"/>
+        <Volume value="1"/>
+        <Looping value="false"/>
+        <Positional value="true"/>
+    </Actor>
+
+Required values :
+* Type : "Sound" to indicate it is a SoundActor.
+* SoundPath : Where to find the sound's file.
+
+Optional values :
+* Volume : Default is 1.
+* Positionnal : The sound will be played louder if the camera is near the source. False by default.
+* Looping : The sound will be repeated infinitly. False by default
+
+Note : OpenRTS supports only OGG and WAV formats.
+
 # MapStyle
+    <MapStyle id="RockyDesert">
+        <Width value="240"/>
+  	<Height value="133"/>
+        <CliffShapeLink value="StdManmade"/>
+        <CliffShapeLink.../>
+        <GroundTexture diffuse="textures/grass_diffuse.png" normal="textures/grass_normal.png" scale="8"/>
+        <GroundTexture diffuse="textures/dirt_diffuse.png" scale="8"/>
+        <GroundTexture.../>
+        <CoverTexture diffuse="textures/paving.png" scale="64"/>
+        <CoverTexture.../>
+    </MapStyle>
+
+Required values :
+* CliffShapeLink : a cliff shape that will be available in the editor. You may add up to 8 different cliff shapes.
+* GroundTexture : a texture used to paint the ground. Each GroundTexture contains : 
+ - a link to a diffuse map,
+ - optionally, a link to a normal map,
+ - a scale (if 32, the scale will fit 32 times in the map).
+You may add up to 8 ground textures and 4 normal maps.
+
+Optional values :
+* width :
+* Height : Default is 64.
+* CoverTexture : a texture used to paint above the ground. Typically transparent, the cover textures are used to add details on the ground, whatever the ground texture is (dead leafs, tree roots, pavements...) Each CoverTexture contains : 
+ - a link to a diffuse map,
+ - optionally, a link to a normal map,
+ - a scale (if 32, the scale will fit 32 times in the map).
+You may add up to 7 ground textures and 4 normal maps.
+
+Note : The first cover texture is set to a fully transparent default layer, used to erase other covering textures.
+
+OpenRTS supports many file format for texture. We suggest PNG for tranparent ones, and JPG for others.
+
+You may set up to 12 files for a single material. So the 8 diffuse will not be able to come with a normal, which would made 16 files. But you can have 6 diffuses with 6 normals.
+
 # CliffShape
+    <CliffShape id="RockyCliff">
+        <NaturalFaceLink value="NaturalDugFace"/>
+        <TrinketList link="FallenRocks" prob="0.2"/>
+        <TrinketList.../>
+        <RampTrinketList link="DroppingPlant" prob="0.5"/>
+        <RampTrinketList.../>
+  </CliffShape>
+Required values :
+* NaturalFaceLink :
+OR
+* ManmadeFaceLink : the link to the face to use to construct the cliff. See (#naturalface) and (#manmadeface)
+
+Optional values :
+* TrinketList : a link to a trinket that wil be used to decorate the cliff and it's propabaility to happen. You may specify as many as needed.
+* RampTrinketList : idem for ramps' cliffs.
+
 # NaturalFace
+    <NaturalFace id="NaturalDugFace">
+        <Style value="dug1"/>
+        <Color R="76" G="63" B="44"/>
+        <NoiseX value="0.5"/>
+        <NoiseY value="0.5"/>
+        <NoiseZ value="0.5"/>
+        <RidgeDepth value="0.5"/>
+        <RidgePosition value="0.5"/>
+    </NaturalFace>
+
+Required values :
+* Style : The name of the procedural algorithm ta use for this face.
+* Color : a solid lighned color to apply to the face
+OR 
+* TexturePath : a texture to apply to the face.
+
+Optional values :
+* Noise : 
+* NoiseX : 
+* NoiseY : 
+* NoiseZ : Offset to apply on all/each/certain axes for all vertices in the natural face.
+* RidgeDepth : Offset to apply to the center of the face to accentuate or smooth its curve on salient and corner elements.
+* RidgePosition : Offset to apply to the center of the face to add randomness.
+
+Note : you should spcecify a color OR a texture. Not both. Color will be priority.
+
 # ManmadeFace
+        <ManmadeFace id="Building">
+            <OrthogonalList path="models/env/interior01/wallA.mesh.xml" weight="1"/>
+            <OrthogonalList.../>
+            <SalientList path="models/env/interior01/wallAngle1A.mesh.xml" weight="1"/>
+            <SalientList.../>
+            <CornerList path="models/env/interior01/wallAngle2A.mesh.xml" weight="1"/>
+            <CornerList.../>
+      </ManmadeFace>
+
+Required values :
+* OrthogonalList : A link to a model to use as orthogonal element.
+* SalientList : A link to a model to use as salient element.
+* CornerList : A link to a model to use as corner element.
+
+For each type of cliff, you must specify at least one model, but you can specify as many as you want. The selection will be done randomly, according to the weight. A model with a hight weight will have better chances to be used.
+
+For exemple, if A-model has a weight of 1 and B-model has a weight of 50, the A-model has 1 chance on 51 to be choosen.
+
+Weight must be between 1 and 50 included.
+
 # Trinket
+        <Trinket id="FallenRock">
+            <Editable value="false"/>
+            <ModelList value="env/exterior01/rockA.mesh.xml"/>
+            <ModelList..."/>
+            <Color R="76" G="63" B="44"/>
+            <RotationX min="0" max="360"/>
+            <RotationZ min="0" max="360"/>
+
+            <PositionX min="-0.2" max="0.2"/>
+            <PositionY min="0" max="1"/>
+            <PositionZ min="0.2" max="1.2"/>
+
+            <Scale min="0.7" max="1.4"/>
+        </Trinket>
+
+Required values :
+* ModelList : The name of a model to use for that trinket. You must specify at least one, and as many as needed.
+
+Optional values :
+* Editable : allow the trinket to be manipulated in the editor. True by default. Uneditable trinkets may be used for automatic grass, or trinkets generated by cliffs' faces.
+* Color : a solid lightned color to apply as a material. Will override the model's material if any.
+* Rotation : 
+* RotationX : 
+* RotationY : 
+* RotationZ : Random rotation between Min and Max values in degrees, to apply to the model. Default is 0.
+* Position : 
+* PositionX : 
+* PositionY : 
+* PositionZ : Random translation between Min and Max values in meters, to apply to the model. Default is 0.
+* Scale : 
+* ScaleX : 
+* ScaleY : 
+* ScaleZ : Random scale between Min and Max values, to apply to the model. Default is 1.
+
+Note : For rotations, positions and scales, you can set one value for each axes or one, two or three values independantly.
+
