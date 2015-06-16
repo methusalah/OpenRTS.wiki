@@ -363,7 +363,7 @@ Required values :
  - a link to a diffuse map,
  - optionally, a link to a normal map,
  - a scale (if 32, the scale will fit 32 times in the map).
-You may add up to 8 ground textures and 4 normal maps.
+You may add up to 8 ground textures.
 
 Optional values :
 * Width :
@@ -372,13 +372,13 @@ Optional values :
  - a link to a diffuse map,
  - optionally, a link to a normal map,
  - a scale (if 32, the scale will fit 32 times in the map).
-You may add up to 7 ground textures and 4 normal maps.
+You may add up to 7 cover textures.
 
 Note : The first cover texture is set to a fully transparent default layer, used to erase other covering textures.
 
 OpenRTS supports many file format for texture. We suggest PNG for tranparent ones, and JPG for others.
 
-You may set up to 12 files for a single material. So the 8 diffuse will not be able to come with a normal, which would made 16 files. But you can have 6 diffuses with 6 normals.
+You may set up to 12 files for a single material. So the 8 diffuses won't be able to come each with a normal, which would made 16 files. You can have 8 diffuses/4 normals, or 7 diffuses/5 normals, or 6 diffuses/6 normals.
 
 # CliffShape
     <CliffShape id="RockyCliff">
