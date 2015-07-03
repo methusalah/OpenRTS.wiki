@@ -7,7 +7,7 @@ Models are stored into assets/models.
 
 ## Placement, orientation & scale
 
-![](http://pix.toile-libre.org/?img=1435922336.png)
+![](http://pix.toile-libre.org/upload/original/1435922336.png)
 
 OpenRTS considers models in millimeters. So your marine should measure 1800 high.
 
