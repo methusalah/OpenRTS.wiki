@@ -74,7 +74,7 @@ Required values :
 * ActorLink : Indicates the [model actor](#modelactor) to use.
 * MaxHealth : Maximum amount of health the unit have.
 * Radius : Collision size of the unit.
-* Mass : To add acceleration/deceleration, and inertia in turns.
+* Mass : To add acceleration/deceleration, and inertia in turns. Increase value for make it heavy.
 * Speed : Meters by second.
 
 Optional values :
