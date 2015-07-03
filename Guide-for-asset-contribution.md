@@ -6,6 +6,9 @@ This page gives details about assets and data, best practices, and explain how t
 Models are stored into assets/models.
 
 ## Placement, orientation & scale
+
+![](http://pix.toile-libre.org/?img=1435922336.png)
+
 OpenRTS considers models in millimeters. So your marine should measure 1800 high.
 
 OpenRTS rotates things around the origin. So your model should have its center at x=0, y=0.
