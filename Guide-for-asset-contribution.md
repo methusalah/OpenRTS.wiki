@@ -7,7 +7,7 @@ Models are stored into assets/models.
 
 ## Placement, orientation & scale
 
-![Exemple of asset with nodes](http://pix.toile-libre.org/?img=1436372630.png)
+![Exemple of asset with nodes](http://pix.toile-libre.org/upload/original/1436372630.png)
 
 OpenRTS considers Z+ as up vector, and Y- as front, as shown above.
 
