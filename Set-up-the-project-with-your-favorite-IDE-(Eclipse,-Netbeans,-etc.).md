@@ -17,7 +17,7 @@ _Help / Eclipse marketplace /_ search "gradle" and install Gradle integration fo
 Or https://marketplace.eclipse.org/content/gradle-integration-eclipse-44
 
 Then : 
-- clone the repository as usual (see below if you're not accustomed),
+- clone https://github.com/methusalah/OpenRTS as usual (see below if you're not accustomed),
 - import a Gradle project _File  / Import... / Gradle / Gradle Project /_,
 - browse to the cloned repository root directory,
 - clic Build Model,
@@ -45,7 +45,7 @@ _Tools / Plugins / Available plugins /_ search "gradle"
 Or http://plugins.netbeans.org/plugin/44510/gradle-support
 
 Then,
- - clone de repository as usual _Team / Git / Clone / _,
+ - clone https://github.com/methusalah/OpenRTS with _Team / Git / Clone /_,
  - ask to open existing project after cloning,
  - it should ask you which project to open. Expand OpenRTS and select "core",
  - wait for cloning and you're done.
@@ -57,7 +57,7 @@ First, install gradle plugin :
 _Tools / Plugins / Available plugins /_ search "gradle"
 
 Then,
- - clone the repository as usual _Team / Git / Clone / _, (cut&paste the main github repository URL, no user and password required) 
+ - clone https://github.com/methusalah/OpenRTS with _Team / Git / Clone /_,
  - press "Next" and make sure the remote branch "Master*" is selected
  - press "Next" and select a destination directory.
  - press "Finish" and wait for the cloning.
@@ -69,7 +69,7 @@ Then,
 
 #Gradle
 To run OpenRTS without installing a Java IDE, you have to : 
- - clone it on your hard drive with [GitHub for Windows](https://windows.github.com/)
+ - clone https://github.com/methusalah/OpenRTS on your hard drive using [GitHub for Windows](https://windows.github.com/)
  - linux users : at commandline, from the cloned directory, run "gradlew run"
  - windows users : launch cmd.exe, then from the cloned directory, run "gradlew.bat run"
 
