@@ -1,4 +1,4 @@
-OpenRTS uses [Gradle](https://gradle.org/) to be IDE independant. You can run, commit and update the project from any Java IDE supporting Gradle, or even no IDE att all, since Gralde can build the code on it's own.
+OpenRTS uses [Gradle](https://gradle.org/) to be IDE independant. You can run, commit and update the project from any Java IDE supporting Gradle, or even no IDE att all, since Gradle can build the code on it's own.
 
 * [Eclipse](#eclipse)
 * [NetBeans](#netbeans)
