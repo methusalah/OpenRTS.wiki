@@ -28,7 +28,7 @@ The main classes to run are in /src.app/ package
 
 **Note :** Sometime after major pulls, you may need to refresh the gradle dependencies manually : right clic on the project then _Gradle / Refresh All_
 
-##How to clone a repository with Eclipse?
+## How to clone a repository with Eclipse?
 You have two ways to clone a repository : 
 
 _File / Import... / Git / Projects from git /_ then select clone URI
