@@ -9,7 +9,7 @@ OpenRTS uses [Gradle](https://gradle.org/) to be IDE independant. You can run, c
 
 ***
 
-#Eclipse
+# Eclipse
 First, install gradle plugin :
  
 _Help / Eclipse marketplace /_ search "gradle" and install Gradle integration for Eclipse
@@ -37,7 +37,7 @@ Or you may prefer to open the dedicated view once and for all, which will help y
 
 ***
 
-#NetBeans
+# NetBeans
 First, install gradle plugin : 
 
 _Tools / Plugins / Available plugins /_ search "gradle"
@@ -50,7 +50,7 @@ Then,
  - it should ask you which project to open. Expand OpenRTS and select "core",
  - wait for cloning and you're done.
 
-#jMonkey SDK (based on Netbeans)
+# jMonkey SDK (based on Netbeans)
 
 First, install gradle plugin : 
 
@@ -67,7 +67,7 @@ Then,
 
 > Note to jMonkey SDK users on Linux : On a fresh install, you may have to set all the bins in /home/myName/jmonkeyplatform/jdk/jre/bin to executable.
 
-#Gradle
+# Gradle
 To run OpenRTS without installing a Java IDE, you have to : 
  - clone https://github.com/methusalah/OpenRTS on your hard drive using [GitHub for Windows](https://windows.github.com/)
  - linux users : at commandline, from the cloned directory, run "gradlew run"
